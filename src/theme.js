@@ -1,15 +1,14 @@
 /* ─── PALETTE ───
- * Central color tokens. Reuse these instead of hardcoding hex values. */
+ * Central color tokens. App.jsx exposes each one to index.css as a CSS variable
+ * (`P.accent` -> `var(--accent)`), so change colors here and nowhere else. */
 export const P = {
-  bg: "#0a0e17",
-  surface: "#111827",
-  card: "#1a2235",
-  cardHover: "#1f2a42",
-  accent: "#38bdf8",
-  accentGlow: "rgba(56,189,248,0.15)",
-  accentSoft: "rgba(56,189,248,0.08)",
-  text: "#e2e8f0",
-  muted: "#94a3b8",
-  border: "rgba(56,189,248,0.12)",
-  grad: "linear-gradient(135deg, #0ea5e9, #38bdf8, #7dd3fc)",
+  bg: "#d3d7da",          // brushed silver page ground
+  surface: "#eceeef",     // lighter silver panels
+  ink: "#0b0c0e",         // text on light, ground of dark sections
+  inkSoft: "#191b1f",     // raised surface on dark
+  muted: "#454a50",       // secondary text on light
+  silver: "#aeb4ba",      // secondary text on dark
+  accent: "#ff4a12",      // molten orange, used as a fill or on dark only
+  line: "rgba(11,12,14,.18)",
+  lineDark: "rgba(255,255,255,.16)",
 };

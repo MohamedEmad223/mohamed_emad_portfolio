@@ -35,7 +35,7 @@ export const Instagram = ({ size = 20 }) => (
 );
 
 export const GooglePlayBadge = () => (
-  <svg viewBox="0 0 135 40" width={135} height={40} role="img" aria-label="Get it on Google Play">
+  <svg direction="ltr" viewBox="0 0 135 40" width={135} height={40} role="img" aria-label="Get it on Google Play">
     <rect x="0.5" y="0.5" width="134" height="39" rx="6" fill="#000" stroke="#A6A6A6" />
     {/* Official multicolor Google Play mark */}
     <g transform="translate(11,8) scale(0.047)">
@@ -50,7 +50,7 @@ export const GooglePlayBadge = () => (
 );
 
 export const AppStoreBadge = () => (
-  <svg viewBox="0 0 135 40" width={135} height={40} role="img" aria-label="Download on the App Store">
+  <svg direction="ltr" viewBox="0 0 135 40" width={135} height={40} role="img" aria-label="Download on the App Store">
     <rect x="0.5" y="0.5" width="134" height="39" rx="6" fill="#000" stroke="#A6A6A6" />
     {/* Apple logo */}
     <path fill="#fff" transform="translate(10,9) scale(0.92)"

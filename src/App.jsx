@@ -13,19 +13,8 @@ import { Contact } from "./components/Contact.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { ScrollToTop } from "./components/ScrollToTop.jsx";
 
-
-const GLOBAL_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  ::-webkit-scrollbar{width:6px}
-  ::-webkit-scrollbar-track{background:${P.bg}}
-  ::-webkit-scrollbar-thumb{background:${P.accent};border-radius:3px}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-  @media(max-width:768px){.desk-nav{display:none!important}.mob-btn{display:flex!important}}
-`;
+/* Palette tokens as CSS variables for index.css. */
+const THEME_VARS = Object.fromEntries(Object.entries(P).map(([k, v]) => [`--${k}`, v]));
 
 export default function Portfolio() {
   const [lang, setLang] = useState("en");
@@ -37,7 +26,10 @@ export default function Portfolio() {
   const L = t[lang];
   const isAr = lang === "ar";
 
-  const onFormChange = (e) => setFormData(d => ({ ...d, [e.target.name]: e.target.value }));
+  const onFormChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(d => ({ ...d, [name]: value }));
+  };
 
   const sendWhatsApp = (e) => {
     e.preventDefault();
@@ -46,24 +38,27 @@ export default function Portfolio() {
   };
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t[lang].dir;
+  }, [lang]);
+
+  useEffect(() => {
     const onScroll = () => {
-      setShowTop(window.scrollY > 400);
+      setShowTop(window.scrollY > 700);
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const s = document.getElementById(sectionIds[i]);
-        if (s && s.getBoundingClientRect().top <= 120) { setActiveNav(sectionIds[i]); break; }
+        if (s && s.getBoundingClientRect().top <= 160) { setActiveNav(sectionIds[i]); break; }
       }
     };
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+  const go = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView(); };
   const toggleLang = () => setLang(l => l === "ar" ? "en" : "ar");
 
   return (
-    <div style={{ background: P.bg, color: P.text, minHeight: "100vh", fontFamily: "'Tajawal', 'Segoe UI', sans-serif", direction: L.dir }}>
-      <style>{GLOBAL_CSS}</style>
-
+    <div className="page" style={THEME_VARS} dir={L.dir}>
       <Nav
         L={L}
         isAr={isAr}
@@ -73,19 +68,17 @@ export default function Portfolio() {
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
       />
-
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px" }}>
-        <Hero L={L} isAr={isAr} onContact={() => go("contact")} />
+      <main>
+        <Hero L={L} onContact={() => go("contact")} />
         <About L={L} />
-        <Experience L={L} isAr={isAr} />
+        <Experience L={L} />
         <StoreApps L={L} />
-        <Projects L={L} isAr={isAr} />
+        <Projects L={L} />
         <Skills L={L} />
         <Contact L={L} formData={formData} onFormChange={onFormChange} onSubmit={sendWhatsApp} />
-      </div>
-
+      </main>
       <Footer L={L} />
-      <ScrollToTop show={showTop} isAr={isAr} />
+      <ScrollToTop show={showTop && !menuOpen} label={L.ui.top} />
     </div>
   );
 }

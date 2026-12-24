@@ -1,6 +1,7 @@
-import { ExternalLink, ShoppingBag, HeartPulse, Wallet, Brain, Globe, Dumbbell, Play } from "lucide-react";
-import { P } from "../theme.js";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, ShoppingBag, HeartPulse, Wallet, Brain, Globe, Dumbbell, Play, Pause } from "lucide-react";
 import { projColors } from "../data/content.js";
+import { useInView } from "../hooks/useInView.js";
 import { Section, STitle } from "./ui.jsx";
 import healVideo from "../assets/videos/heal_care.mp4";
 import cottonVideo from "../assets/videos/cotton_cloud.mp4";
@@ -8,102 +9,102 @@ import spaceVideo from "../assets/videos/space.mp4";
 import nourishVideo from "../assets/videos/Nourish.mp4";
 import hackVideo from "../assets/videos/hack_talk.mp4";
 
-/* `projTypes[i].icon` -> lucide icon for the "what I build" chips. */
+/* `projTypes[i].icon` -> lucide icon for the "what I build" row. */
 const TYPE_ICONS = { shop: ShoppingBag, health: HeartPulse, fin: Wallet, ai: Brain, info: Globe, wellness: Dumbbell };
 
-/* Demo video per project, index-coupled with L.projects; null = no preview. */
-const projVideos = [healVideo, null, cottonVideo, spaceVideo, nourishVideo, hackVideo];
+/* Demo recording per project, index-coupled with L.projects; null = no preview.
+ * `crop` is the app screen's area within the frame as fractions [x, y, w, h], for
+ * recordings that also captured an emulator frame or the desktop around it. */
+const projVideos = [
+  { src: healVideo, crop: [0.056, 0.027, 0.885, 0.943] },
+  null,
+  { src: cottonVideo, crop: [0.688, 0.082, 0.198, 0.771] },
+  { src: spaceVideo },
+  { src: nourishVideo },
+  { src: hackVideo },
+];
 
-/* Projects section: the domains I work in, then the project cards with hover-to-play previews. */
-export function Projects({ L, isAr }) {
+const pct = (n) => `${n * 100}%`;
+const cropStyle = ([x, y, w, h]) => ({
+  width: pct(1 / w), height: pct(1 / h), left: pct(-x / w), top: pct(-y / h), objectFit: "fill",
+});
+
+/* Projects: pick a name, and its recording plays on the phone. */
+export function Projects({ L }) {
+  const [sel, setSel] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [stageRef, inView] = useInView(0.3);
+  const videoRef = useRef(null);
+  const video = projVideos[sel];
+  const project = L.projects[sel];
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (playing && inView) v.play().catch(() => {});
+    else v.pause();
+  }, [sel, playing, inView]);
+
   return (
-    <Section id="projects">
+    <Section id="projects" className="dark">
       <STitle>{L.projTitle}</STitle>
 
-      {/* Project types I work with */}
-      <p style={{ textAlign: "center", color: P.muted, marginTop: -32, marginBottom: 24, fontSize: 15 }}>{L.projTypesTitle}</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginBottom: 48 }}>
-        {L.projTypes.map((tp, i) => {
+      <div className="showcase">
+        <div className="proj-list">
+          {L.projects.map((p, i) => (
+            <button key={i} dir="ltr" aria-pressed={i === sel} onClick={() => setSel(i)} style={{ "--c": projColors[i] }}>
+              {p.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="stage" ref={stageRef} style={{ background: projColors[sel] }}>
+          <div className="phone">
+            <div className="screen">
+              {video ? (
+                <video
+                  key={video.src}
+                  ref={videoRef}
+                  src={video.src}
+                  aria-label={project.name}
+                  muted
+                  loop
+                  playsInline
+                  preload={inView ? "auto" : "none"}
+                  style={video.crop && cropStyle(video.crop)}
+                />
+              ) : (
+                <div className="no-video" style={{ color: projColors[sel] }}>
+                  <Wallet size={72} strokeWidth={1.25} />
+                  <span dir="ltr">{project.name}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="proj-info" aria-live="polite">
+          <p>{project.desc}</p>
+          {video && (
+            <div className="proj-actions">
+              <button className="btn" onClick={() => setPlaying(!playing)}>
+                {playing ? <Pause size={18} /> : <Play size={18} />} {playing ? L.ui.pause : L.ui.play}
+              </button>
+              <a className="btn" href={video.src} target="_blank" rel="noopener noreferrer">
+                <ExternalLink size={18} /> {L.viewProj}
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <h3 className="types-title">{L.projTypesTitle}</h3>
+      <ul className="types">
+        {L.projTypes.map((tp) => {
           const Icon = TYPE_ICONS[tp.icon];
-          return (
-            <div key={i} style={{
-              display: "flex", alignItems: "center", gap: 8, background: P.card,
-              border: `1px solid ${P.border}`, borderRadius: 999, padding: "10px 18px",
-            }}>
-              <Icon size={16} color={P.accent} />
-              <span style={{ fontSize: 14, fontWeight: 600, color: P.text }}>{tp.name}</span>
-            </div>
-          );
+          return <li key={tp.icon}><Icon size={30} strokeWidth={1.5} /> {tp.name}</li>;
         })}
-      </div>
-
-      {/* Project cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
-        {L.projects.map((p, i) => {
-          const video = projVideos[i];
-          return (
-            <div key={i}
-              onClick={() => { if (video) window.open(video, "_blank", "noopener,noreferrer"); }}
-              style={{
-              background: P.card, borderRadius: 16, padding: 28,
-              border: `1px solid ${P.border}`, position: "relative", overflow: "hidden",
-              transition: "transform .3s, box-shadow .3s", cursor: video ? "pointer" : "default",
-            }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = "translateY(-4px)";
-                e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3)";
-                const v = e.currentTarget.querySelector("video");
-                if (v) v.play().catch(() => {});
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = "";
-                e.currentTarget.style.boxShadow = "";
-                const v = e.currentTarget.querySelector("video");
-                if (v) { v.pause(); v.currentTime = 0; }
-              }}
-            >
-              <div style={{ position: "absolute", top: 0, [isAr ? "right" : "left"]: 0, width: 80, height: 80, borderRadius: isAr ? "0 16px 0 80px" : "16px 0 80px 0", background: projColors[i], opacity: 0.08 }} />
-
-              {video && (
-                <div style={{
-                  position: "relative", borderRadius: 12, overflow: "hidden", marginBottom: 18,
-                  height: 240, background: "#000", border: `1px solid ${P.border}`,
-                }}>
-                  <video
-                    src={video}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
-                  />
-                  <div style={{
-                    position: "absolute", bottom: 8, [isAr ? "left" : "right"]: 8,
-                    display: "flex", alignItems: "center", gap: 5, padding: "4px 10px",
-                    borderRadius: 999, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)",
-                    fontSize: 11, fontWeight: 600, color: "#fff",
-                  }}>
-                    <Play size={11} fill="#fff" /> {L.viewProj}
-                  </div>
-                </div>
-              )}
-
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-                <div style={{ width: 10, height: 10, borderRadius: "50%", background: projColors[i] }} />
-                <h3 style={{ fontSize: 18, fontWeight: 700 }}>{p.name}</h3>
-              </div>
-              <p style={{ fontSize: 14, color: P.muted, lineHeight: 1.8 }}>{p.desc}</p>
-              {video && (
-                <div style={{ marginTop: 16, display: "flex", gap: 8 }}>
-                  <a href={video} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize: 13, color: projColors[i], display: "flex", alignItems: "center", gap: 4, textDecoration: "none" }}>
-                    <ExternalLink size={13} /> {L.viewProj}
-                  </a>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      </ul>
     </Section>
   );
 }

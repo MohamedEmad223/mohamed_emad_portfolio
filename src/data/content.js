@@ -59,6 +59,7 @@ export const t = {
       msg: (n, e, p) => `مرحباً محمد، أنا ${n}.\nالإيميل: ${e}\nالموبايل: ${p}`,
     },
     viewProj: "عرض المشروع",
+    ui: { menu: "القائمة", close: "إغلاق", play: "تشغيل", pause: "إيقاف", top: "العودة للأعلى" },
     footerName: "محمد عماد",
     copy: "© 2026 Mohamed Emad. All rights reserved.",
   },
@@ -122,6 +123,7 @@ export const t = {
       msg: (n, e, p) => `Hi Mohamed, I'm ${n}.\nEmail: ${e}\nPhone: ${p}`,
     },
     viewProj: "View Project",
+    ui: { menu: "Menu", close: "Close", play: "Play", pause: "Pause", top: "Back to top" },
     footerName: "Mohamed Emad",
     copy: "© 2026 Mohamed Emad. All rights reserved.",
   },
@@ -129,7 +131,7 @@ export const t = {
 
 /* Index-coupled with the language trees above — keep positions aligned:
  *   sectionIds   ↔ L.nav        (nav buttons / scroll targets)
- *   projColors   ↔ L.projects   (accent color per project card)
+ *   projColors   ↔ L.projects   (stage color behind each project)
  *   storePlatforms ↔ L.storeApps (which store badges to show)
  *   storeLinks     ↔ L.storeApps (store URLs per badge)
  */

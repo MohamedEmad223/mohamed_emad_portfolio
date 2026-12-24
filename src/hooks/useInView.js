@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
-/* Returns [ref, inView]. `inView` flips to true once (and stays true) the first
- * time the referenced element intersects the viewport — used for fade-ins. */
+/* Returns [ref, inView]. `inView` tracks whether the referenced element is
+ * currently on screen — used to pause video and WebGL work when it is not. */
 export function useInView(threshold = 0.08) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -10,7 +10,7 @@ export function useInView(threshold = 0.08) {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
+      ([entry]) => setInView(entry.isIntersecting),
       { threshold }
     );
     observer.observe(el);
