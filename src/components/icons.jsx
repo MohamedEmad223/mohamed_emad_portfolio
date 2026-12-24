@@ -59,3 +59,13 @@ export const AppStoreBadge = () => (
     <text x="39" y="31" fill="#fff" fontSize="16" fontWeight="500" fontFamily="'Helvetica Neue',Arial,sans-serif">App Store</text>
   </svg>
 );
+
+/* For apps distributed from their own site instead of a store. */
+export const ApkBadge = () => (
+  <svg direction="ltr" viewBox="0 0 135 40" width={135} height={40} role="img" aria-label="Download the Android APK">
+    <rect x="0.5" y="0.5" width="134" height="39" rx="6" fill="#000" stroke="#A6A6A6" />
+    <path fill="none" stroke="#00E676" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" d="M21 10v13m-6-5.5 6 6 6-6M12.5 29.5h17" />
+    <text x="40" y="16" fill="#fff" fontSize="6.5" letterSpacing="0.5" fontFamily="'Roboto','Helvetica Neue',Arial,sans-serif">DOWNLOAD THE</text>
+    <text x="39" y="31" fill="#fff" fontSize="15" fontWeight="500" fontFamily="'Roboto','Helvetica Neue',Arial,sans-serif">Android APK</text>
+  </svg>
+);

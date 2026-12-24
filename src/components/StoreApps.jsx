@@ -1,5 +1,5 @@
 import { storePlatforms, storeLinks } from "../data/content.js";
-import { GooglePlayBadge, AppStoreBadge } from "./icons.jsx";
+import { GooglePlayBadge, AppStoreBadge, ApkBadge } from "./icons.jsx";
 import { Section, STitle } from "./ui.jsx";
 import appOneImg from "../assets/app_one.png";
 import appTwoImg from "../assets/app_two.png";
@@ -7,6 +7,7 @@ import eBrokersImg from "../assets/eBrokers.webp";
 import shaghelaImg from "../assets/shaghela.webp";
 import glowImg from "../assets/store/glow-icon.webp";
 import glowProviderImg from "../assets/store/glow-provider-icon.webp";
+import udownloadImg from "../assets/store/udownload-icon.webp";
 
 /* Screenshots live in assets/store as `<shots>-1.webp`, `-2`, `-3`; the first is the lead. */
 const SHOTS = import.meta.glob("../assets/store/*-[123].webp", { eager: true, import: "default" });
@@ -17,6 +18,7 @@ const shotsOf = (name) => [1, 2, 3].map(n => SHOTS[`../assets/store/${name}-${n}
 const appLooks = [
   { src: glowImg, field: "#6d3b14", zoom: 1.15, shots: shotsOf("glow") },
   { src: glowProviderImg, field: "#3a1d0a", zoom: 1.15, shots: shotsOf("glow-provider") },
+  { src: udownloadImg, field: "#0b5d46", zoom: 1, shots: shotsOf("udownload") },
   { src: appOneImg, field: "#34566c", zoom: 1, shots: shotsOf("revu") },
   { src: appTwoImg, field: "#1f5c2b", zoom: 1.32, shots: shotsOf("ghanem") },
   { src: eBrokersImg, field: "#163a5c", zoom: 1.4, shots: shotsOf("ebrokers") },
@@ -40,6 +42,7 @@ export function StoreApps({ L }) {
               <div className="badges">
                 {storePlatforms[i].includes("google") && <a href={storeLinks[i].google} target="_blank" rel="noopener noreferrer"><GooglePlayBadge /></a>}
                 {storePlatforms[i].includes("apple") && <a href={storeLinks[i].apple} target="_blank" rel="noopener noreferrer"><AppStoreBadge /></a>}
+                {storePlatforms[i].includes("apk") && <a href={storeLinks[i].apk} target="_blank" rel="noopener noreferrer"><ApkBadge /></a>}
               </div>
             </div>
             <div className="shots" role="group" aria-label={`${L.ui.shots} ${app.name}`} tabIndex={0}>
