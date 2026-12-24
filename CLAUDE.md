@@ -35,7 +35,7 @@ Key things to understand before editing:
 
 - **Styling lives in `src/index.css`** as plain classes; there is no CSS framework. Colors come from the `P` palette in `theme.js`, used as `var(--accent)`, `var(--ink)` etc.; add a token there instead of hardcoding hex values. Inline styles are only for per-item values (project color, app panel color, video crop). Orange (`accent`) is a fill or a color on dark, never text on silver (contrast). Fonts (Anybody for display, Alexandria for body and all Arabic) load in `index.html`.
 
-- **Per-item media config** sits beside its component, index-coupled with the content: `projVideos` in `Projects.jsx` (recording + optional screen `crop`) and `appLooks` in `StoreApps.jsx` (icon, panel color, logo zoom).
+- **Per-item media config** sits beside its component, index-coupled with the content: `projVideos` in `Projects.jsx` (recording + optional screen `crop`) and `appLooks` in `StoreApps.jsx` (icon, panel color, logo zoom, screenshots from `assets/store/<name>-1..3.webp`).
 
 - **Icons** come from `lucide-react`, imported individually per component. Note that `lucide-react` v1 **removed all brand icons** — GitHub and the social logos (`Github`, `Linkedin`, `Facebook`, `Instagram`, `XIcon`) are therefore defined as custom inline-SVG components in `components/icons.jsx` (paths from simple-icons), as are `GooglePlayBadge` and `AppStoreBadge`. Do not try to import brand logos from lucide; add a custom SVG to that file following the same pattern.
 

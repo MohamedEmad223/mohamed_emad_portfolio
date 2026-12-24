@@ -41,6 +41,8 @@ export const t = {
     storeTitle: "تطبيقاتي على المتاجر",
     storeSub: "تطبيقات حقيقية منشورة على Google Play و App Store",
     storeApps: [
+      { name: "Glow Now", desc: "تطبيق يجمع أفضل خبراء المكياج ومصففي الشعر والمصورين في مكان واحد. قارني بين مقدمي الخدمة حسب الموقع والتقييمات والأسعار، وتصفحي أعمالهم وباقاتهم، ثم احجزي موعدك وتابعي حالته، مع دورات تعليمية داخل التطبيق." },
+      { name: "Glow Now Provider", desc: "تطبيق مقدمي الخدمة المكمّل لـ Glow Now، لخبراء المكياج ومصففي الشعر والمصورين. يتيح إنشاء ملف احترافي ومعرض أعمال، وإضافة الخدمات والباقات بأسعارها، وتحديد أوقات العمل، وإدارة الحجوزات، وتقديم دورات تدريبية." },
       { name: "REVU", desc: "REVU هي المنصة المثالية حيث تصنع الآراء الصادقة قرارات شراء أذكى. سواء كنت تستكشف منتجات العناية بالبشرة أو الأجهزة التقنية أو الأساسيات اليومية، يتيح لك REVU مشاركة تجربتك ومساعدة الآخرين على اتخاذ قرارات مدروسة." },
       { name: "Ghanem Pharmacy", desc: "تطبيق تجارة إلكترونية للصيدليات لشراء أدويتك، مع المفضلة، شات، وضع الضيف، حساب شخصي، محفظة، استرجاع نقدي (كاش باك)، الوضع الليلي (الثيم الداكن)، وحفظ عنوانك لتوصيل الطلبات إليك." },
       { name: "eBrokers", desc: "eBrokers تطبيق عقاري متكامل يتيح للمستخدمين البحث عن العقارات وإدارتها وشرائها وبيعها وتأجيرها بسهولة. يقدم التطبيق تجربة عصرية وسلسة لنشر الإعلانات، إدارة العقارات والمعاملات، والوصول إلى أدوات متكاملة من خلال واجهة سهلة الاستخدام." },
@@ -59,7 +61,7 @@ export const t = {
       msg: (n, e, p) => `مرحباً محمد، أنا ${n}.\nالإيميل: ${e}\nالموبايل: ${p}`,
     },
     viewProj: "عرض المشروع",
-    ui: { menu: "القائمة", close: "إغلاق", play: "تشغيل", pause: "إيقاف", top: "العودة للأعلى" },
+    ui: { menu: "القائمة", close: "إغلاق", play: "تشغيل", pause: "إيقاف", top: "العودة للأعلى", shots: "صور من تطبيق" },
     footerName: "محمد عماد",
     copy: "© 2026 Mohamed Emad. All rights reserved.",
   },
@@ -105,6 +107,8 @@ export const t = {
     storeTitle: "My Apps on Stores",
     storeSub: "Real published apps on Google Play & App Store",
     storeApps: [
+      { name: "Glow Now", desc: "Glow Now brings makeup artists, hair stylists, and photographers together in one place. Clients compare providers by location, ratings, and price, browse portfolios and packages, then book appointments and track their status, with training courses built in." },
+      { name: "Glow Now Provider", desc: "The companion app to Glow Now for makeup artists, hair stylists, and photographers. Providers build a professional profile and portfolio, list services and packages with prices, set working hours, manage bookings, and offer training courses." },
       { name: "REVU", desc: "REVU is the ultimate platform where honest opinions shape smarter purchases. Whether you're exploring skincare, tech gadgets, or daily essentials, REVU lets you share your experience and help others make informed decisions." },
       { name: "Ghanem Pharmacy", desc: "An e-commerce app for pharmacies to buy your medicines, with favorites, chat, guest mode, profile, wallet, cash back, dark theme, and saving your address so orders get delivered to you." },
       { name: "eBrokers", desc: "eBrokers is a comprehensive real estate application that enables users to easily search for, manage, buy, sell, and rent properties. It provides a modern and seamless experience for publishing listings, managing properties and transactions, and accessing integrated tools through a user-friendly interface." },
@@ -123,7 +127,7 @@ export const t = {
       msg: (n, e, p) => `Hi Mohamed, I'm ${n}.\nEmail: ${e}\nPhone: ${p}`,
     },
     viewProj: "View Project",
-    ui: { menu: "Menu", close: "Close", play: "Play", pause: "Pause", top: "Back to top" },
+    ui: { menu: "Menu", close: "Close", play: "Play", pause: "Pause", top: "Back to top", shots: "Screenshots of" },
     footerName: "Mohamed Emad",
     copy: "© 2026 Mohamed Emad. All rights reserved.",
   },
@@ -137,8 +141,16 @@ export const t = {
  */
 export const sectionIds = ["hero", "about", "experience", "store-apps", "projects", "skills", "contact"];
 export const projColors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#fb923c"];
-export const storePlatforms = [["google", "apple"], ["google"], ["google"], ["google", "apple"]];
+export const storePlatforms = [["google", "apple"], ["google", "apple"], ["google", "apple"], ["google"], ["google"], ["google", "apple"]];
 export const storeLinks = [
+  {
+    google: "https://play.google.com/store/apps/details?id=com.flutter.aait.glownow.client",
+    apple: "https://apps.apple.com/eg/app/glow-now/id6759101507",
+  },
+  {
+    google: "https://play.google.com/store/apps/details?id=com.flutter.aait.glownow.provider",
+    apple: "https://apps.apple.com/eg/app/glow-now-provider/id6759101757",
+  },
   {
     google: "https://play.google.com/store/apps/details?id=com.ics.elgamal.revu.revu",
     apple: "https://apps.apple.com/us/app/revu-app/id6771404570",
