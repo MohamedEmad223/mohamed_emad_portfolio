@@ -15,8 +15,8 @@ export function Experience({ L }) {
               <p className="job-role">{exp.title}</p>
             </div>
             <div className="job-info">
-              <p>{exp.desc}</p>
-              <p className="job-loc"><MapPin size={14} /> {exp.loc}</p>
+              {exp.desc && <p>{exp.desc}</p>}
+              {exp.loc && <p className="job-loc"><MapPin size={14} /> {exp.loc}</p>}
             </div>
           </li>
         ))}
