@@ -46,8 +46,6 @@ export const t = {
       { name: "Glow Now", desc: "تطبيق يجمع أفضل خبراء المكياج ومصففي الشعر والمصورين في مكان واحد. قارني بين مقدمي الخدمة حسب الموقع والتقييمات والأسعار، وتصفحي أعمالهم وباقاتهم، ثم احجزي موعدك وتابعي حالته، مع دورات تعليمية داخل التطبيق." },
       { name: "Glow Now Provider", desc: "تطبيق مقدمي الخدمة المكمّل لـ Glow Now، لخبراء المكياج ومصففي الشعر والمصورين. يتيح إنشاء ملف احترافي ومعرض أعمال، وإضافة الخدمات والباقات بأسعارها، وتحديد أوقات العمل، وإدارة الحجوزات، وتقديم دورات تدريبية." },
       { name: "UDownload", desc: "تطبيق أندرويد لحفظ الفيديو والصوت من الروابط. الصق الرابط واختر الجودة، ويُحفظ الملف بصيغة MP4 أو MP3 في معرض الصور أو مكتبة الموسيقى. يستمر التحميل في الخلفية، ويمكنك إيقافه واستئنافه من حيث توقف حتى بعد إعادة تشغيل التطبيق." },
-      { name: "REVU", desc: "REVU هي المنصة المثالية حيث تصنع الآراء الصادقة قرارات شراء أذكى. سواء كنت تستكشف منتجات العناية بالبشرة أو الأجهزة التقنية أو الأساسيات اليومية، يتيح لك REVU مشاركة تجربتك ومساعدة الآخرين على اتخاذ قرارات مدروسة." },
-      { name: "eBrokers", desc: "eBrokers تطبيق عقاري متكامل يتيح للمستخدمين البحث عن العقارات وإدارتها وشرائها وبيعها وتأجيرها بسهولة. يقدم التطبيق تجربة عصرية وسلسة لنشر الإعلانات، إدارة العقارات والمعاملات، والوصول إلى أدوات متكاملة من خلال واجهة سهلة الاستخدام." },
     ],
     skillsTitle: "المهارات",
     contactTitle: "تواصل معي",
@@ -113,8 +111,6 @@ export const t = {
       { name: "Glow Now", desc: "Glow Now brings makeup artists, hair stylists, and photographers together in one place. Clients compare providers by location, ratings, and price, browse portfolios and packages, then book appointments and track their status, with training courses built in." },
       { name: "Glow Now Provider", desc: "The companion app to Glow Now for makeup artists, hair stylists, and photographers. Providers build a professional profile and portfolio, list services and packages with prices, set working hours, manage bookings, and offer training courses." },
       { name: "UDownload", desc: "An Android app for saving video and audio from links. Paste a link, pick a quality, and the file lands in your gallery or music library as MP4 or MP3. Downloads keep going in the background, and you can pause and resume them, even after an app restart." },
-      { name: "REVU", desc: "REVU is the ultimate platform where honest opinions shape smarter purchases. Whether you're exploring skincare, tech gadgets, or daily essentials, REVU lets you share your experience and help others make informed decisions." },
-      { name: "eBrokers", desc: "eBrokers is a comprehensive real estate application that enables users to easily search for, manage, buy, sell, and rent properties. It provides a modern and seamless experience for publishing listings, managing properties and transactions, and accessing integrated tools through a user-friendly interface." },
     ],
     skillsTitle: "Skills",
     contactTitle: "Contact Me",
@@ -143,7 +139,7 @@ export const t = {
  */
 export const sectionIds = ["hero", "about", "experience", "store-apps", "projects", "skills", "contact"];
 export const projColors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#fb923c"];
-export const storePlatforms = [["google", "apple"], ["apple"], ["google", "apple"], ["google", "apple"], ["apk"], ["google", "apple"], ["google"]];
+export const storePlatforms = [["google", "apple"], ["apple"], ["google", "apple"], ["google", "apple"], ["apk"]];
 export const storeLinks = [
   {
     google: "https://play.google.com/store/apps/details?id=com.alaqed.alaqed",
@@ -162,13 +158,6 @@ export const storeLinks = [
   },
   {
     apk: "https://mohamedemad223.github.io/U-Download/",
-  },
-  {
-    google: "https://play.google.com/store/apps/details?id=com.ics.elgamal.revu.revu",
-    apple: "https://apps.apple.com/us/app/revu-app/id6771404570",
-  },
-  {
-    google: "https://play.google.com/store/apps/details?id=com.ics.group.ebrokers.app",
   },
 ];
 

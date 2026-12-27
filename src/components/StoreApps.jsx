@@ -1,8 +1,6 @@
 import { storePlatforms, storeLinks } from "../data/content.js";
 import { GooglePlayBadge, AppStoreBadge, ApkBadge } from "./icons.jsx";
 import { Section, STitle } from "./ui.jsx";
-import appOneImg from "../assets/app_one.png";
-import eBrokersImg from "../assets/eBrokers.webp";
 import aqdiImg from "../assets/store/aqdi-icon.webp";
 import mekafeImg from "../assets/store/mekafe-icon.webp";
 import glowImg from "../assets/store/glow-icon.webp";
@@ -21,8 +19,6 @@ const appLooks = [
   { src: glowImg, field: "#6d3b14", zoom: 1.15, shots: shotsOf("glow") },
   { src: glowProviderImg, field: "#3a1d0a", zoom: 1.15, shots: shotsOf("glow-provider") },
   { src: udownloadImg, field: "#0b5d46", zoom: 1, shots: shotsOf("udownload") },
-  { src: appOneImg, field: "#34566c", zoom: 1, shots: shotsOf("revu") },
-  { src: eBrokersImg, field: "#163a5c", zoom: 1.4, shots: shotsOf("ebrokers") },
 ];
 
 /* Published apps as full-width panels that stack over each other while scrolling. */
