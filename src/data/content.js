@@ -41,6 +41,8 @@ export const t = {
     storeTitle: "تطبيقاتي على المتاجر",
     storeSub: "تطبيقات حقيقية منشورة على Google Play و App Store أو للتحميل المباشر",
     storeApps: [
+      { name: "عقدي", desc: "تطبيق لإنشاء عقود الإيجار الإلكترونية وتوثيقها عبر منصة إيجار في السعودية، للملاك والمستأجرين والوسطاء العقاريين. اطلب عقدك السكني أو التجاري من جوالك، وأضف عقاراتك ووحداتك مرة واحدة، وتابع حالة العقد خطوة بخطوة حتى التوثيق." },
+      { name: "مكفي وموفي", desc: "تطبيق لتوثيق عقود الإيجار السكنية والتجارية في السعودية ومتابعتها، للملاك والمستأجرين والوسطاء. يتيح إدارة العقارات والوحدات وربطها بالعناوين الوطنية، ومتابعة كل عقد من الاستلام حتى التسليم، مع دعم فني عبر واتساب." },
       { name: "Glow Now", desc: "تطبيق يجمع أفضل خبراء المكياج ومصففي الشعر والمصورين في مكان واحد. قارني بين مقدمي الخدمة حسب الموقع والتقييمات والأسعار، وتصفحي أعمالهم وباقاتهم، ثم احجزي موعدك وتابعي حالته، مع دورات تعليمية داخل التطبيق." },
       { name: "Glow Now Provider", desc: "تطبيق مقدمي الخدمة المكمّل لـ Glow Now، لخبراء المكياج ومصففي الشعر والمصورين. يتيح إنشاء ملف احترافي ومعرض أعمال، وإضافة الخدمات والباقات بأسعارها، وتحديد أوقات العمل، وإدارة الحجوزات، وتقديم دورات تدريبية." },
       { name: "UDownload", desc: "تطبيق أندرويد لحفظ الفيديو والصوت من الروابط. الصق الرابط واختر الجودة، ويُحفظ الملف بصيغة MP4 أو MP3 في معرض الصور أو مكتبة الموسيقى. يستمر التحميل في الخلفية، ويمكنك إيقافه واستئنافه من حيث توقف حتى بعد إعادة تشغيل التطبيق." },
@@ -108,6 +110,8 @@ export const t = {
     storeTitle: "My Apps on Stores",
     storeSub: "Real published apps on Google Play, App Store, or direct download",
     storeApps: [
+      { name: "Aqdi", desc: "An app for creating electronic rental contracts in Saudi Arabia and having them documented through the Ejar platform, built for landlords, tenants, and brokers. Request a residential or commercial contract from your phone, save your properties and units once, and follow each contract until it is documented." },
+      { name: "Mekafe w Mewafe", desc: "An app for documenting and tracking residential and commercial rental contracts in Saudi Arabia, for landlords, tenants, and brokers. Users manage properties and units, link them to national addresses, and follow each contract from received to delivered, with support over WhatsApp." },
       { name: "Glow Now", desc: "Glow Now brings makeup artists, hair stylists, and photographers together in one place. Clients compare providers by location, ratings, and price, browse portfolios and packages, then book appointments and track their status, with training courses built in." },
       { name: "Glow Now Provider", desc: "The companion app to Glow Now for makeup artists, hair stylists, and photographers. Providers build a professional profile and portfolio, list services and packages with prices, set working hours, manage bookings, and offer training courses." },
       { name: "UDownload", desc: "An Android app for saving video and audio from links. Paste a link, pick a quality, and the file lands in your gallery or music library as MP4 or MP3. Downloads keep going in the background, and you can pause and resume them, even after an app restart." },
@@ -143,8 +147,15 @@ export const t = {
  */
 export const sectionIds = ["hero", "about", "experience", "store-apps", "projects", "skills", "contact"];
 export const projColors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#fb923c"];
-export const storePlatforms = [["google", "apple"], ["google", "apple"], ["apk"], ["google", "apple"], ["google"], ["google"], ["google", "apple"]];
+export const storePlatforms = [["google", "apple"], ["apple"], ["google", "apple"], ["google", "apple"], ["apk"], ["google", "apple"], ["google"], ["google"], ["google", "apple"]];
 export const storeLinks = [
+  {
+    google: "https://play.google.com/store/apps/details?id=com.alaqed.alaqed",
+    apple: "https://apps.apple.com/zm/app/%D8%B9%D9%82%D8%AF%D9%8A-%D8%B9%D9%82%D8%AF-%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1/id6670163340",
+  },
+  {
+    apple: "https://apps.apple.com/us/app/%D9%85%D9%83%D9%81%D9%8A-%D9%88%D9%85%D9%88%D9%81%D9%8A/id6824850969",
+  },
   {
     google: "https://play.google.com/store/apps/details?id=com.flutter.aait.glownow.client",
     apple: "https://apps.apple.com/eg/app/glow-now/id6759101507",

@@ -5,6 +5,8 @@ import appOneImg from "../assets/app_one.png";
 import appTwoImg from "../assets/app_two.png";
 import eBrokersImg from "../assets/eBrokers.webp";
 import shaghelaImg from "../assets/shaghela.webp";
+import aqdiImg from "../assets/store/aqdi-icon.webp";
+import mekafeImg from "../assets/store/mekafe-icon.webp";
 import glowImg from "../assets/store/glow-icon.webp";
 import glowProviderImg from "../assets/store/glow-provider-icon.webp";
 import udownloadImg from "../assets/store/udownload-icon.webp";
@@ -16,6 +18,8 @@ const shotsOf = (name) => [1, 2, 3].map(n => SHOTS[`../assets/store/${name}-${n}
 /* Per-app look, index-coupled with L.storeApps. `field` is the panel color taken
  * from the app's own logo; `zoom` trims the white margin baked into some logos. */
 const appLooks = [
+  { src: aqdiImg, field: "#0e5a3a", zoom: 1, shots: shotsOf("aqdi") },
+  { src: mekafeImg, field: "#0b5158", zoom: 1.1, shots: shotsOf("mekafe") },
   { src: glowImg, field: "#6d3b14", zoom: 1.15, shots: shotsOf("glow") },
   { src: glowProviderImg, field: "#3a1d0a", zoom: 1.15, shots: shotsOf("glow-provider") },
   { src: udownloadImg, field: "#0b5d46", zoom: 1, shots: shotsOf("udownload") },
