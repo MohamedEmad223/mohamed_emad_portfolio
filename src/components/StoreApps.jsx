@@ -7,6 +7,7 @@ import glowImg from "../assets/store/glow-icon.webp";
 import glowProviderImg from "../assets/store/glow-provider-icon.webp";
 import udownloadImg from "../assets/store/udownload-icon.webp";
 import pharmaProImg from "../assets/store/pharma-pro-icon.webp";
+import mepLifeImg from "../assets/store/mep-life-icon.webp";
 
 /* Screenshots live in assets/store as `<shots>-1.webp`, `-2`, `-3`; the first is the lead. */
 const SHOTS = import.meta.glob("../assets/store/*-[123].webp", { eager: true, import: "default" });
@@ -21,6 +22,7 @@ const appLooks = [
   { src: glowProviderImg, field: "#3a1d0a", zoom: 1.15, shots: shotsOf("glow-provider") },
   { src: udownloadImg, field: "#0b5d46", zoom: 1, shots: shotsOf("udownload") },
   { src: pharmaProImg, field: "#14386a", zoom: 1.2, shots: shotsOf("pharma-pro") },
+  { src: mepLifeImg, field: "#7d1518", zoom: 1, shots: shotsOf("mep-life") },
 ];
 
 /* Published apps as full-width panels that stack over each other while scrolling. */

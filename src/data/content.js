@@ -47,6 +47,7 @@ export const t = {
       { name: "Glow Now Provider", desc: "تطبيق مقدمي الخدمة المكمّل لـ Glow Now، لخبراء المكياج ومصففي الشعر والمصورين. يتيح إنشاء ملف احترافي ومعرض أعمال، وإضافة الخدمات والباقات بأسعارها، وتحديد أوقات العمل، وإدارة الحجوزات، وتقديم دورات تدريبية." },
       { name: "UDownload", desc: "تطبيق أندرويد لحفظ الفيديو والصوت من الروابط. الصق الرابط واختر الجودة، ويُحفظ الملف بصيغة MP4 أو MP3 في معرض الصور أو مكتبة الموسيقى. يستمر التحميل في الخلفية، ويمكنك إيقافه واستئنافه من حيث توقف حتى بعد إعادة تشغيل التطبيق." },
       { name: "Pharma Pro", desc: "منصة طلبات للصيدليات وحسابات الأعمال المعتمدة. تصفح المنتجات حسب القسم أو العلامة التجارية، وابحث عنها بسرعة، وتابع الخصومات وعروض الكومبو، واحفظ منتجاتك المفضلة، ثم أضفها إلى السلة وأدر طلبات الشراء، مع إشعارات بآخر التحديثات." },
+      { name: "MEP LIFE", desc: "متجر لحلول الحماية من الحرائق ومستلزمات الأنظمة الميكانيكية والكهربائية والصحية، للمقاولين والمهندسين ومديري المنشآت. تصفح المنتجات حسب الفئة والعلامة التجارية، وتابع العروض والباقات، وأتمم الشراء بخطوات بسيطة مع الدفع من محفظة التطبيق، ثم تتبع طلباتك وأعد طلب مشترياتك السابقة." },
     ],
     skillsTitle: "المهارات",
     contactTitle: "تواصل معي",
@@ -113,6 +114,7 @@ export const t = {
       { name: "Glow Now Provider", desc: "The companion app to Glow Now for makeup artists, hair stylists, and photographers. Providers build a professional profile and portfolio, list services and packages with prices, set working hours, manage bookings, and offer training courses." },
       { name: "UDownload", desc: "An Android app for saving video and audio from links. Paste a link, pick a quality, and the file lands in your gallery or music library as MP4 or MP3. Downloads keep going in the background, and you can pause and resume them, even after an app restart." },
       { name: "Pharma Pro", desc: "An ordering platform for pharmacies and authorized business accounts. Buyers browse products by category or brand, search quickly, follow discounts and combo offers, and save favorites, then add items to the cart and manage their purchase orders, with notifications for updates." },
+      { name: "MEP LIFE", desc: "A store for fire protection solutions and MEP supplies, built for contractors, engineers, and facility managers. Shoppers browse by category and brand, catch flash sales and bundles, check out in a few steps with an in-app wallet, then track their orders and reorder past purchases." },
     ],
     skillsTitle: "Skills",
     contactTitle: "Contact Me",
@@ -141,7 +143,7 @@ export const t = {
  */
 export const sectionIds = ["hero", "about", "experience", "store-apps", "projects", "skills", "contact"];
 export const projColors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#fb923c"];
-export const storePlatforms = [["google", "apple"], ["apple"], ["google", "apple"], ["google", "apple"], ["apk"], ["google", "apple"]];
+export const storePlatforms = [["google", "apple"], ["apple"], ["google", "apple"], ["google", "apple"], ["apk"], ["google", "apple"], ["google"]];
 export const storeLinks = [
   {
     google: "https://play.google.com/store/apps/details?id=com.alaqed.alaqed",
@@ -164,6 +166,9 @@ export const storeLinks = [
   {
     google: "https://play.google.com/store/apps/details?id=com.ics.pharmapro",
     apple: "https://apps.apple.com/us/app/pharma-pro/id6810159978",
+  },
+  {
+    google: "https://play.google.com/store/apps/details?id=com.meplife.mobile",
   },
 ];
 
